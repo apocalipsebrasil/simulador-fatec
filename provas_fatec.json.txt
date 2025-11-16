@@ -1,0 +1,9 @@
+{
+    "2024":[
+        { "pergunta":"Qual é a capital do Brasil?","respostas":["São Paulo","Brasília","Rio de Janeiro","Salvador"],"correta":1,"explicacao":"Brasília é a capital federal do Brasil." },
+        { "pergunta":"2 + 2 = ?","respostas":["3","4","5","6"],"correta":1,"explicacao":"2 + 2 = 4" }
+    ],
+    "2023":[
+        { "pergunta":"Qual é a cor do céu em dia claro?","respostas":["Azul","Verde","Vermelho","Preto"],"correta":0,"explicacao":"O céu em dia claro geralmente é azul." }
+    ]
+}

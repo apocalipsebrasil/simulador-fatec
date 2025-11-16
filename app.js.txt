@@ -1,0 +1,97 @@
+let provas;
+let currentYear;
+let currentQuestions;
+let currentIndex = 0;
+let score = 0;
+let timer;
+let time = 0;
+
+const anoSelect = document.getElementById('ano');
+const startBtn = document.getElementById('start');
+const quizDiv = document.getElementById('quiz');
+const questionDiv = document.getElementById('question');
+const answersDiv = document.getElementById('answers');
+const nextBtn = document.getElementById('next');
+const resultDiv = document.getElementById('result');
+const timerDiv = document.getElementById('timer');
+
+// Carregar provas
+fetch('provas_fatec.json')
+.then(res => res.json())
+.then(data => {
+    provas = data;
+    Object.keys(provas).forEach(year => {
+        const option = document.createElement('option');
+        option.value = year;
+        option.textContent = year;
+        anoSelect.appendChild(option);
+    });
+});
+
+// Iniciar simulado
+startBtn.addEventListener('click', () => {
+    currentYear = anoSelect.value;
+    currentQuestions = provas[currentYear];
+    currentIndex = 0;
+    score = 0;
+    time = 0;
+    quizDiv.classList.remove('hidden');
+    resultDiv.classList.add('hidden');
+    showQuestion();
+    startTimer();
+});
+
+function showQuestion() {
+    nextBtn.classList.add('hidden');
+    const q = currentQuestions[currentIndex];
+    questionDiv.textContent = q.pergunta;
+    answersDiv.innerHTML = '';
+    q.respostas.forEach((r, i) => {
+        const btn = document.createElement('button');
+        btn.textContent = r;
+        btn.onclick = () => checkAnswer(i);
+        answersDiv.appendChild(btn);
+    });
+}
+
+function checkAnswer(i) {
+    const q = currentQuestions[currentIndex];
+    answersDiv.querySelectorAll('button').forEach(btn => btn.disabled = true);
+    nextBtn.classList.remove('hidden');
+    if(i === q.correta) score++;
+    const exp = document.createElement('p');
+    exp.textContent = 'Explicação: ' + q.explicacao;
+    answersDiv.appendChild(exp);
+}
+
+nextBtn.addEventListener('click', () => {
+    currentIndex++;
+    if(currentIndex < currentQuestions.length) showQuestion();
+    else showResult();
+});
+
+function showResult() {
+    clearInterval(timer);
+    quizDiv.classList.add('hidden');
+    resultDiv.classList.remove('hidden');
+    resultDiv.innerHTML = `Você acertou ${score} de ${currentQuestions.length} questões.<br>Tempo: ${formatTime(time)}`;
+}
+
+function startTimer() {
+    timerDiv.textContent = formatTime(time);
+    timer = setInterval(() => {
+        time++;
+        timerDiv.textContent = formatTime(time);
+    }, 1000);
+}
+
+function formatTime(seconds) {
+    const m = Math.floor(seconds / 60).toString().padStart(2,'0');
+    const s = (seconds % 60).toString().padStart(2,'0');
+    return `${m}:${s}`;
+}
+
+// Registrar Service Worker
+if('serviceWorker' in navigator){
+    navigator.serviceWorker.register('service-worker.js').then(()=>console.log('Service Worker registrado'));
+}

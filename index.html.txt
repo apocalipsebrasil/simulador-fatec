@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulador FATEC</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<div class="container">
+<h1>Simulador FATEC</h1>
+
+<div id="menu">
+<label for="ano">Escolha o ano:</label>
+<select id="ano"></select>
+<button id="start">Iniciar Simulado</button>
+</div>
+
+<div id="quiz" class="hidden">
+<div id="timer">00:00</div>
+<div id="question"></div>
+<div id="answers"></div>
+<button id="next" class="hidden">Próxima</button>
+</div>
+
+<div id="result" class="hidden"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>

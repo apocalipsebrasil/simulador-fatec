@@ -1,0 +1,20 @@
+{
+  "name": "Simulador FATEC",
+  "short_name": "FATEC",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#2575fc",
+  "theme_color": "#2575fc",
+  "icons": [
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMgAAADICAYAAACtWK6eAAAAkElEQVR4nO3BMQEAAAjDMO5fNDSYhgAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwOcFxAAH7L5N8AAAAASUVORK5CYII=",
+      "sizes":"192x192",
+      "type":"image/png"
+    },
+    {
+      "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABN0lEQVR4nO3XsQ2CMBBE0Wf1/01S3kYwqFMIw6kMheNvMf7Oeh7/0czt/IKAAAAAAAAAAAAAAAAAAAgH6ZtVfqlTt/Er/wK3rPBptUrtd7lW+v4ZqLr/6R7zfUo/p/vbl/tBzA0Hk7jzK14+T+Mx+7zsbD4HskdazrF+3hvzPpuz83w34A/XlcvX36Xj5tf+l+L/zfV9av+vV0H/zn8P4cAAAAAAAAAAAAAAADw+z+Ai7CzQQC6r/pAAAAAElFTkSuQmCC",
+      "sizes":"512x512",
+      "type":"image/png"
+    }
+  ]
+}

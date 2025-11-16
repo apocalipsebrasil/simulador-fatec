@@ -1,0 +1,41 @@
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #6a11cb, #2575fc);
+    color: #fff;
+    margin: 0;
+    padding: 0;
+}
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+h1 {
+    text-align: center;
+}
+button {
+    padding: 10px 20px;
+    background: #ffb347;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: #000;
+    font-weight: bold;
+}
+button:hover {
+    background: #ffcc70;
+}
+.hidden {
+    display: none;
+}
+#answers button {
+    display: block;
+    margin: 10px 0;
+    width: 100%;
+    text-align: left;
+}
+#timer {
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 10px;
+}
